@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="تابع دخلك ومصروفاتك بسهولة">
+  <title>مصروفاتي</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">م</div>
+      <div><p class="eyebrow">إدارة أموالك ببساطة</p><h1>مصروفاتي</h1></div>
+      <button class="icon-button" id="monthButton" aria-label="اختيار الشهر">▦</button>
+      <input type="month" id="monthPicker" aria-label="اختر الشهر" hidden>
+    </header>
+
+    <section class="balance-card" aria-label="ملخص الرصيد">
+      <div class="balance-heading"><span>رصيدك الحالي</span><span class="status-dot"></span></div>
+      <div class="balance" id="balance">٠ ج.م</div>
+      <div class="balance-foot"><span id="monthLabel">هذا الشهر</span><span class="balance-note">كل حساباتك في مكان واحد</span></div>
+      <div class="balance-decoration" aria-hidden="true"></div>
+    </section>
+
+    <section class="summary-grid" aria-label="ملخص الشهر">
+      <article class="summary-card income-card"><div class="summary-icon">↙</div><span>إجمالي الدخل</span><strong id="incomeTotal">٠ ج.م</strong></article>
+      <article class="summary-card expense-card"><div class="summary-icon">↗</div><span>إجمالي المصروفات</span><strong id="expenseTotal">٠ ج.م</strong></article>
+    </section>
+
+    <section class="transactions-section">
+      <div class="section-heading"><div><p class="eyebrow">حركتك المالية</p><h2>آخر العمليات</h2></div><span class="count-pill" id="transactionCount">٠ عملية</span></div>
+      <div class="transaction-list" id="transactionList"></div>
+      <div class="empty-state" id="emptyState"><div class="empty-icon">＋</div><strong>لسه مفيش عمليات</strong><p>أضف أول دخل أو مصروف لمتابعة أموالك.</p></div>
+    </section>
+  </main>
+
+  <button class="add-button" id="addButton"><span>＋</span> إضافة عملية</button>
+
+  <dialog id="transactionDialog" class="transaction-dialog">
+    <form id="transactionForm" method="dialog">
+      <div class="dialog-handle"></div>
+      <div class="dialog-title-row"><div><p class="eyebrow">سجّل حركة جديدة</p><h2>إضافة عملية</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="إغلاق">×</button></div>
+      <div class="type-switch"><button type="button" class="type-option selected" data-type="expense">مصروف</button><button type="button" class="type-option" data-type="income">دخل</button></div>
+      <input type="hidden" id="typeInput" value="expense">
+      <label class="field-label" for="amountInput">المبلغ</label>
+      <div class="amount-wrap"><input id="amountInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="٠" required><span>ج.م</span></div>
+      <label class="field-label" for="descriptionInput">وصف العملية</label>
+      <input class="text-input" id="descriptionInput" maxlength="50" placeholder="مثال: مشتريات البيت" required>
+      <label class="field-label" for="categoryInput">التصنيف</label>
+      <select class="text-input" id="categoryInput"><option>طعام ومشروبات</option><option>مواصلات</option><option>المنزل</option><option>تسوق</option><option>صحة</option><option>ترفيه</option><option>راتب</option><option>أخرى</option></select>
+      <label class="field-label" for="dateInput">التاريخ</label>
+      <input class="text-input" id="dateInput" type="date" required>
+      <button class="save-button" type="submit">حفظ العملية</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
